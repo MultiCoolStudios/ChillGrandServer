@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CGS Support Website</title>
+<style>
+  :root {
+    --bg1: #0a1128;
+    --bg2: #12234d;
+    --card: rgba(255,255,255,0.06);
+    --border: rgba(255,255,255,0.14);
+    --accent: #4da3ff;
+    --text: #e8eefc;
+    --muted: #9fb0d6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    color: var(--text);
+    background: linear-gradient(160deg, var(--bg1), var(--bg2)) fixed;
+  }
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(10,17,40,0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .brand { font-weight: 700; font-size: 1.25rem; letter-spacing: .5px; }
+  nav { display: flex; gap: 10px; flex-wrap: wrap; }
+  nav button {
+    background: var(--card); color: var(--text);
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 18px; font-size: 1rem; cursor: pointer;
+    transition: background .2s, transform .1s, border-color .2s;
+  }
+  nav button:hover { background: rgba(77,163,255,0.2); border-color: var(--accent); }
+  nav button:active { transform: scale(.97); }
+  nav button.active { background: var(--accent); color: #04122b; border-color: var(--accent); font-weight: 600; }
+  main { max-width: 960px; margin: 0 auto; padding: 32px 20px 60px; }
+  section { display: none; animation: fade .25s ease; }
+  section.active { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none; } }
+  h1 { margin-top: 0; }
+  p.lead { color: var(--muted); }
+  form {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 22px; display: grid; gap: 14px;
+  }
+  label { font-size: .9rem; color: var(--muted); display: grid; gap: 6px; }
+  input, textarea {
+    width: 100%; padding: 12px; border-radius: 10px;
+    border: 1px solid var(--border); background: rgba(0,0,0,0.3);
+    color: var(--text); font: inherit;
+  }
+  input:focus, textarea:focus { outline: 2px solid var(--accent); }
+  textarea { min-height: 140px; resize: vertical; }
+  .submit {
+    background: var(--accent); color: #04122b; border: 0; border-radius: 10px;
+    padding: 12px; font-size: 1rem; font-weight: 600; cursor: pointer;
+  }
+  .submit:disabled { opacity: .6; cursor: not-allowed; }
+  .status { min-height: 1.2em; font-size: .95rem; }
+  .status.ok { color: #6ee7a0; }
+  .status.err { color: #ff8a8a; }
+  .count { text-align: right; font-size: .8rem; color: var(--muted); }
+  .hp { position: absolute; left: -9999px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; margin-top: 22px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 26px 20px; text-align: center;
+    transition: transform .2s, border-color .2s;
+  }
+  .card:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .avatar {
+    width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 14px;
+    background: linear-gradient(135deg, var(--accent), #2b5fd9);
+    display: grid; place-items: center; font-size: 1.8rem; font-weight: 700; color: #04122b;
+  }
+  .card h3 { margin: 0 0 6px; }
+  .card p { margin: 0; color: var(--muted); }
+  footer { text-align: center; color: var(--muted); padding: 24px; font-size: .85rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">CGS Support Website</div>
+  <nav>
+    <button data-target="support" class="active">Support</button>
+    <button data-target="suggestions">Suggestions</button>
+    <button data-target="about">About Us</button>
+  </nav>
+</header>
+
+<main>
+  <section id="support" class="active">
+    <h1>Support</h1>
+    <p class="lead">Need help? Send us a message and our team will see it in the CGS support app.</p>
+    <form data-type="support">
+      <label>Name (optional)
+        <input type="text" name="name" maxlength="100" autocomplete="name">
+      </label>
+      <label>Contact (Discord tag or email, optional)
+        <input type="text" name="contact" maxlength="150">
+      </label>
+      <label>Your message
+        <textarea name="message" maxlength="2000" required placeholder="Describe your issue..."></textarea>
+      </label>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="count"><span class="n">0</span>/2000</div>
+      <button class="submit" type="submit">Send to Support</button>
+      <div class="status" role="status"></div>
+    </form>
+  </section>
+
+  <section id="suggestions">
+    <h1>Suggestions</h1>
+    <p class="lead">Got an idea to make CGS better? Tell us.</p>
+    <form data-type="suggestion">
+      <label>Name (optional)
+        <input type="text" name="name" maxlength="100" autocomplete="name">
+      </label>
+      <label>Contact (Discord tag or email, optional)
+        <input type="text" name="contact" maxlength="150">
+      </label>
+      <label>Your suggestion
+        <textarea name="message" maxlength="2000" required placeholder="What would you like to see?"></textarea>
+      </label>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="count"><span class="n">0</span>/2000</div>
+      <button class="submit" type="submit">Send Suggestion</button>
+      <div class="status" role="status"></div>
+    </form>
+  </section>
+
+  <section id="about">
+    <h1>About Us</h1>
+    <p class="lead">The people behind CGS.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="avatar">A</div>
+        <h3>Astxn</h3>
+        <p>Senior Owner</p>
+      </div>
+      <div class="card">
+        <div class="avatar">M</div>
+        <h3>MultiCoolStudios</h3>
+        <p>Server Host and Software Development Owner</p>
+      </div>
+      <div class="card">
+        <div class="avatar">T</div>
+        <h3>THE_UNSTOPPABLE</h3>
+        <p>Creator and Lead of CGS</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>&copy; CGS</footer>
+
+<!-- Firebase (compat SDK, works on plain static pages like GitHub Pages) -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script>
+  // ====== PASTE YOUR FIREBASE WEB CONFIG HERE (Firebase Console > Project settings > Your apps > Web) ======
+  const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_PROJECT_ID.appspot.com",
+    messagingSenderId: "YOUR_SENDER_ID",
+    appId: "YOUR_APP_ID"
+  };
+  // ========================================================================================================
+
+  const configured = firebaseConfig.apiKey !== "YOUR_API_KEY";
+  let db = null;
+  if (configured) {
+    firebase.initializeApp(firebaseConfig);
+    db = firebase.firestore();
+  }
+
+  // Tabs
+  const buttons = document.querySelectorAll("nav button");
+  const sections = document.querySelectorAll("section");
+  function show(id) {
+    buttons.forEach(b => b.classList.toggle("active", b.dataset.target === id));
+    sections.forEach(s => s.classList.toggle("active", s.id === id));
+    history.replaceState(null, "", "#" + id);
+  }
+  buttons.forEach(b => b.addEventListener("click", () => show(b.dataset.target)));
+  const initial = location.hash.replace("#", "");
+  if (["support", "suggestions", "about"].includes(initial)) show(initial);
+
+  // Forms
+  document.querySelectorAll("form").forEach(form => {
+    const ta = form.querySelector("textarea");
+    const n = form.querySelector(".n");
+    const status = form.querySelector(".status");
+    const btn = form.querySelector(".submit");
+    ta.addEventListener("input", () => n.textContent = ta.value.length);
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const setStatus = (msg, cls) => { status.textContent = msg; status.className = "status " + cls; };
+
+      if (form.website.value) return; // honeypot: bots fill this in
+      if (!configured) return setStatus("Firebase isn't configured yet. See README.", "err");
+
+      const message = ta.value.trim();
+      if (!message) return setStatus("Please enter a message.", "err");
+
+      const last = Number(localStorage.getItem("cgs_last_send") || 0);
+      if (Date.now() - last < 30000) return setStatus("Please wait 30 seconds between messages.", "err");
+
+      btn.disabled = true;
+      setStatus("Sending...", "");
+      try {
+        await db.collection("messages").add({
+          type: form.dataset.type,
+          name: form.name.value.trim(),
+          contact: form.contact.value.trim(),
+          message: message,
+          status: "new",
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        localStorage.setItem("cgs_last_send", String(Date.now()));
+        form.reset();
+        n.textContent = "0";
+        setStatus("Sent! Thank you.", "ok");
+      } catch (err) {
+        console.error(err);
+        setStatus("Couldn't send your message. Please try again later.", "err");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  });
+</script>
+</body>
+</html>
