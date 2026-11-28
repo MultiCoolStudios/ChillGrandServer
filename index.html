@@ -162,30 +162,23 @@
 </main>
 
 <footer>&copy; CGS</footer>
-
-<!-- Firebase (compat SDK, works on plain static pages like GitHub Pages) -->
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 <script>
-  // ====== PASTE YOUR FIREBASE WEB CONFIG HERE (Firebase Console > Project settings > Your apps > Web) ======
   const firebaseConfig = {
-    apiKey: "YOUR_API_KEY",
-    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-    projectId: "YOUR_PROJECT_ID",
-    storageBucket: "YOUR_PROJECT_ID.appspot.com",
-    messagingSenderId: "YOUR_SENDER_ID",
-    appId: "YOUR_APP_ID"
+    apiKey: "AIzaSyCa2E24L342lDBdAyhFzoB7clVKi-lIcyU",
+    authDomain: "cgsbackend.firebaseapp.com",
+    projectId: "cgsbackend",
+    storageBucket: "cgsbackend.firebasestorage.app",
+    messagingSenderId: "508674481561",
+    appId: "1:508674481561:web:062940be57c3c27132c708"
   };
-  // ========================================================================================================
-
   const configured = firebaseConfig.apiKey !== "YOUR_API_KEY";
   let db = null;
   if (configured) {
     firebase.initializeApp(firebaseConfig);
     db = firebase.firestore();
   }
-
-  // Tabs
   const buttons = document.querySelectorAll("nav button");
   const sections = document.querySelectorAll("section");
   function show(id) {
@@ -196,8 +189,6 @@
   buttons.forEach(b => b.addEventListener("click", () => show(b.dataset.target)));
   const initial = location.hash.replace("#", "");
   if (["support", "suggestions", "about"].includes(initial)) show(initial);
-
-  // Forms
   document.querySelectorAll("form").forEach(form => {
     const ta = form.querySelector("textarea");
     const n = form.querySelector(".n");
@@ -209,7 +200,7 @@
       e.preventDefault();
       const setStatus = (msg, cls) => { status.textContent = msg; status.className = "status " + cls; };
 
-      if (form.website.value) return; // honeypot: bots fill this in
+      if (form.website.value) return;
       if (!configured) return setStatus("Firebase isn't configured yet. See README.", "err");
 
       const message = ta.value.trim();
