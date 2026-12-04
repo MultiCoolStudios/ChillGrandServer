@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CGS Credits</title>
+<link rel="icon" type="image/png" href="images/favicon.png">
+<style>
+  @font-face {
+    font-family: "MultiCraft";
+    src: url("fonts/MultiCraftFont.ttf") format("truetype");
+    font-display: swap;
+  }
+  :root {
+    --bg1: #0a1128; --bg2: #12234d;
+    --card: rgba(255,255,255,0.06); --border: rgba(255,255,255,0.14);
+    --accent: #4da3ff; --text: #e8eefc; --muted: #9fb0d6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+    font-family: "MultiCraft", "Segoe UI", system-ui, sans-serif;
+    color: var(--text);
+    background: linear-gradient(160deg, var(--bg1), var(--bg2)) fixed;
+  }
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(10,17,40,0.88); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; font-size: 1.25rem; letter-spacing: .5px; color: var(--text); text-decoration: none; }
+  .brand img { width: 46px; height: 46px; border-radius: 10px; display: block; }
+  .navbtn {
+    background: var(--card); color: var(--text);
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 18px; font-size: 1rem; text-decoration: none;
+    transition: background .2s, border-color .2s;
+  }
+  .navbtn:hover { background: rgba(77,163,255,0.2); border-color: var(--accent); }
+  main { width: 100%; max-width: 760px; margin: 0 auto; padding: 32px 20px 60px; flex: 1; }
+  h1 { margin-top: 0; }
+  p.lead { color: var(--muted); line-height: 1.6; }
+  .credit {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 28px 22px; text-align: center; margin-top: 22px;
+  }
+  .credit img.big { width: 220px; max-width: 70%; border-radius: 18px; border: 1px solid var(--border); }
+  .credit h2 { margin: 18px 0 4px; font-size: 1.6rem; }
+  .role { color: var(--accent); margin: 0 0 14px; }
+  .credit p { color: var(--muted); line-height: 1.6; margin: 0; }
+  footer { text-align: center; color: var(--muted); padding: 24px; font-size: .85rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="index.html">
+    <img src="images/cgs-logo.png" alt="CGS logo">
+    <span>CGS Support Website</span>
+  </a>
+  <a class="navbtn" href="index.html">Back to site</a>
+</header>
+
+<main>
+  <h1>Credits</h1>
+  <p class="lead">CGS (Chill Grand Server) wouldn't look the way it does without the people who helped make it.</p>
+
+  <div class="credit">
+    <img class="big" src="images/cgs-logo-large.png" alt="The CGS logo">
+    <h2>Amit</h2>
+    <p class="role">Logo Designer</p>
+    <p>Amit designed the CGS logo that you see on this website, in the CGS Support app, and as the app icon. Thank you for the amazing artwork!</p>
+  </div>
+</main>
+
+<footer>&copy; Chill Studio</footer>
+
+</body>
+</html>
