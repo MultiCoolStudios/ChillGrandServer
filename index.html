@@ -224,7 +224,7 @@
   const MAX_PICS = 3;
   const MAX_B64 = 290000;            
   const KEEP_DAYS = 7;              
-  const configured = firebaseConfig.apiKey !== "YOUR_API_KEY" && typeof firebase !== "undefined";
+  const configured = typeof firebase !== "undefined";
   let db = null;
   if (configured) {
     firebase.initializeApp(firebaseConfig);
